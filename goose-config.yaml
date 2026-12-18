@@ -1,0 +1,13 @@
+# Merge this into your goose config (default: ~/.config/goose/config.yaml).
+# Provider: any model that can call tools. Here, a local Ollama model ($0).
+GOOSE_PROVIDER: ollama
+GOOSE_MODEL: qwen3:8b
+GOOSE_TELEMETRY_ENABLED: false
+extensions:
+  toolbox:
+    name: toolbox
+    type: streamable_http
+    uri: http://127.0.0.1:26001/mcp
+    enabled: true
+    timeout: 300
+    description: Creative MCP servers behind one agentgateway

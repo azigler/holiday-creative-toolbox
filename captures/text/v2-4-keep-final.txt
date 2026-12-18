@@ -1,0 +1,20 @@
+| Draft drawn: lighthouse, neon, fireworks, "Light up the season", sparkle 90, animate yes.
+| Preview: drafts/5a9959/still.png
+| That was the last draft. Keep or cancel?
+| verdict (What next?)
+| › keep
+|   cancel
+    Saved out/lighthouse-neon-fireworks/loop.gif, out/lighthouse-neon-fireworks/loop.mp4, out/lighthouse-neon-fireworks/still.png
+The holiday card elements have been generated and saved to the `out/lighthouse-neon-fireworks/` directory. You now have:
+
+- `loop.gif` (animated GIF version)
+- `loop.mp4` (video version)
+- `still.png` (static image)
+
+Would you like to:
+1. Edit any of these files (e.g., add text, adjust colors)?
+2. View the files to confirm the output?
+3. Generate a custom card with specific details (e.g., scene, text, palette)?
+  ⏱ 2m 53s
+  ━━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 11% 14k/128k
+> Enter to send · Ctrl+J newline

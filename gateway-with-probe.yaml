@@ -1,0 +1,26 @@
+# agentgateway 1.8.1: one MCP endpoint in front of the creative servers.
+# Main config plus the form_probe server (servers/form_probe.py).
+# Run: GATEWAY_CONFIG=gateway-with-probe.yaml ./start.sh
+config:
+  adminAddr: 127.0.0.1:26000       # admin UI (loopback only)
+  statsAddr: 127.0.0.1:26020
+  readinessAddr: 127.0.0.1:26021
+gateways:
+  default:
+    port: 26001                    # the one MCP endpoint: http://127.0.0.1:26001/mcp
+    bindAddress: 127.0.0.1         # loopback only, never 0.0.0.0
+mcp:
+  targets:                         # each tool shows up as <target>_<tool>
+  - name: demo
+    mcp: {host: 127.0.0.1, port: 26101, path: /mcp}   # servers/pick_palette.py
+  - name: cards
+    mcp: {host: 127.0.0.1, port: 26102, path: /mcp}   # servers/palette_card.py
+  - name: spend
+    mcp: {host: 127.0.0.1, port: 26103, path: /mcp}   # servers/spend_gate.py
+  - name: probe
+    mcp: {host: 127.0.0.1, port: 26105, path: /mcp}   # servers/form_probe.py
+  - name: earshot                  # sound effects from words (MIT, CPU only)
+    stdio:
+      cmd: .venv-earshot/bin/earshot
+      args: [mcp]
+      env: {EARSHOT_THREADS: "3"}

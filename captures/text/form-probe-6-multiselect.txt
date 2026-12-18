@@ -1,0 +1,13 @@
+> Call probe_multi.
+
+
+  ────────────────────────────────────────
+  ▸ probe_multi toolbox
+
+
+Requested by: toolbox
+| Pick some tags
+| tags (Multi-select (array of enum))*: snow, stars
+
+    Error executing tool multi: Resolver '__main__:ask_multi' received an accepted elicitation whose content d
+oes not match the requested schema

@@ -1,0 +1,36 @@
+# v2-6: see the card in the terminal (second pane). Commands as run.
+# Rig: goose 1.63.0, agentgateway 1.8.1 (gateway on 127.0.0.1:26001) and the card builder (127.0.0.1:26106) ran
+# on a Mac (arm64), all under nice -n 19. The Mac's screen was locked, so `screencapture` could not capture a window
+# (it printed "could not create image from display"). The pictures show kitty 0.51.1 on a Linux machine under a
+# virtual display (Xvfb), logged in to the Mac over ssh. Pane 1 = goose, pane 2 = show.sh.
+
+# Mac, once:
+brew install chafa                      # chafa 1.18.3 (free, open source)
+CHROMIUM_PATH="...chromium-1255.../Google Chrome for Testing" nice -n 19 .venv/bin/python servers/holiday_card.py 26106 &
+nice -n 19 ./bin/agentgateway -f gateway-holiday-only.yaml &    # gateway.yaml cut down to the holiday target; loopback only
+
+# kitty session file, pane 1 (goose, in a neutral directory so no home path shows):
+ssh -q -t <mac> 'cd /private/tmp/demo && TERM=xterm-256color OLLAMA_HOST=<ollama> GOOSE_PATH_ROOT=<goose-home> nice -n 19 goose session'
+# kitty session file, pane 2 (viewer; kitty variables do not travel over ssh, so they are set by hand):
+ssh -q -t <mac> 'TERM=xterm-256color KITTY_WINDOW_ID=1 PATH=<dir with kitten>:$PATH nice -n 19 <toolbox>/show.sh -f kitty'
+
+# In goose: "Call holiday_make_holiday_card with no arguments."
+# Answers: Lighthouse cove, Neon magenta and cyan, Looping fireworks, "Light up the season", sparkle 90, animate Yes.
+# Then goose asks "Keep, tweak or cancel?" and pane 2 shows drafts/latest.png (captures/v2-6-terminal-render.png).
+# tweak -> palette -> Frosty: pane 2 redraws (captures/v2-6b-terminal-tweak.png).
+# keep: pane 2 plays out/lighthouse-neon-fireworks/loop.gif (captures/v2-6c-terminal-loop.png, v2-6-terminal-loop.mp4).
+
+# Timing (kitty over ssh): a new draft shows in pane 2 within about 3 s of the last answer (render ~1.1 s, poll 0.5 s).
+# The kept loop shows about 6 s after "keep" (final render + gif transfer), then animates smoothly through kitten icat.
+# Over ssh, chafa's own gif playback was a slideshow (about one frame per 1-2 s: it re-sends every frame, 143 MB for
+# 6 s). That is why show.sh uses `kitten icat` for a gif inside kitty. chafa-on-gif on a local Mac was NOT measured.
+
+# Path 1a/1b probe (scratch server, not in the toolbox): a question holding a kitty APC graphics sequence and an
+# iTerm2 OSC 1337 image, plus a tool that returns an MCP image block. Raw bytes captured with `script`:
+#   goose printed:  | PROBE-START / | KITTY-END / | ITERM-END PROBE-DONE
+#   count of ESC _ G = 0, ESC ] 1337 = 0, base64 PNG data = 0, base64 path = 0 in the output.
+#   Tool result: "probe answered keep" printed; the image block printed nothing.
+# Source (tag v1.63.0, github.com/aaif-goose/goose): crates/goose-cli/src/session/elicitation.rs line 145
+#   (message = sanitize_prompt_line(message)), output.rs lines 677-705 (strip_str + drop control characters),
+#   output.rs lines 631-668 (render_tool_response prints text only).
+# Not tried: ranger (needs an image-preview plugin on top of one of these protocols; not needed once chafa worked).

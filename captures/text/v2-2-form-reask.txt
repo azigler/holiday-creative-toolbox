@@ -1,0 +1,15 @@
+Requested by: toolbox
+| Sign text, sparkle and motion
+| message (Sign text, 40 characters at most)*: Light up the season for everyone near and far tonight
+| sparkle (0 to 100) [40]: 150
+| animate (Also make a 6 second loop (slower))
+| › Yes
+|   No
+
+Requested by: toolbox
+| Message is 53 characters; the sign fits 40. Sparkle is 150; it must be 0 to 100. Try again.
+| message (Sign text, 40 characters at most)*: Light up the season
+| sparkle (0 to 100) [40]: 90
+| animate (Also make a 6 second loop (slower))
+| › Yes
+|   No

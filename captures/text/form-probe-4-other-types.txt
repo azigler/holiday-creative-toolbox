@@ -1,0 +1,24 @@
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_6 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call probe_more.
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ probe_more toolbox
+
+
+Requested by: toolbox
+| Other field types
+| Options: red, green
+| legacy (enum + enumNames)*: red
+| tags (Multi-select (array of enum))*: snow, stars
+| ratio (A number from 0 to 1) [0.5]: 0.8
+| email (Format email)*: not-an-email
+| day (Format date)*: next tuesday
+
+    Error executing tool more: Resolver '__main__:ask_more' received an accepted elicitation whose content doe
+s not match the requested schema

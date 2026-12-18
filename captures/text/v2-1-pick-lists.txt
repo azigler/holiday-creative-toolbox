@@ -1,0 +1,29 @@
+> Call holiday_make_holiday_card with no arguments.
+  ✓ extensions ready
+
+  ────────────────────────────────────────
+  ▸ holiday_make_holiday_card toolbox
+
+Requested by: toolbox
+| Pick a scene
+| scene (Pick the scene)
+|   A cabin in the woods
+|   Rooftop city
+|   Frozen lake
+| › Lighthouse cove
+
+Requested by: toolbox
+| Pick a palette
+| palette (Pick the palette)
+|   Cozy amber and red
+|   Frosty blue and white
+| › Neon magenta and cyan
+|   Candy pink, mint and gold
+
+Requested by: toolbox
+| Pick the weather
+| weather (Pick the weather)
+|   Soft snowfall
+|   Aurora curtains
+| › Looping fireworks
+|   Clear starry sky

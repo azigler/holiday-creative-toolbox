@@ -1,0 +1,25 @@
+Requested by: toolbox
+| Which option do you want to change?
+| which (Change which option?)
+|   scene
+|   palette
+| › weather
+|   message
+|   sparkle
+|   animate
+
+Requested by: toolbox
+| New weather?
+| weather (Pick the weather)
+|   Soft snowfall
+|   Aurora curtains
+| › Looping fireworks
+|   Clear starry sky
+
+Requested by: toolbox
+| Draft drawn: lighthouse, neon, fireworks, "Light up the season", sparkle 90, animate yes.
+| Preview: drafts/5a9959/still.png
+| That was the last draft. Keep or cancel?
+| verdict (What next?)
+| › keep
+|   cancel

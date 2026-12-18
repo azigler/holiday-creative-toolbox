@@ -1,0 +1,27 @@
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_2 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call probe_design.
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ probe_design toolbox
+
+
+Requested by: toolbox
+| Design your card
+| scene (Pick the scene)*: cabin
+| Options: cozy, frosty, neon
+| palette (Card palette)*: purple
+| message (Greeting text (40 characters at most))*: Happy holidays to everyone near and far, from the toolbox
+crew
+| sparkle (How much sparkle, 0 to 100) [60]: 150
+| animate (Add a little motion)
+| › Yes
+|   No
+
+    Error executing tool design: Resolver '__main__:ask_form' received an accepted elicitation whose content d
+oes not match the requested schema

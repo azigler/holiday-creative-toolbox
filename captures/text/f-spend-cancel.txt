@@ -1,0 +1,24 @@
+
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_9 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call spend_make_3d_model with prompt="a low-poly gingerbread house".
+  ✓ extensions ready
+
+  ────────────────────────────────────────
+  ▸ spend_make_3d_model toolbox
+    prompt: a low-poly gingerbread house
+
+Requested by: toolbox
+| This makes 1 model, about 30 credits. Go?
+| go (Spend the credits?)
+|   go
+| › cancel
+    cancelled, nothing spent
+The 3D model generation was cancelled. Would you like to try again, or is there something else I can assist yo
+u with?
+  ⏱ 20.97s
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 1% 1k/128k
+> Enter to send · Ctrl+J newline

@@ -1,0 +1,4 @@
+$ ls -A out drafts
+ls: drafts: No such file or directory
+out:
+$

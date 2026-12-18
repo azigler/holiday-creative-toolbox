@@ -1,0 +1,23 @@
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_7 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call probe_more.
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ probe_more toolbox
+
+
+Requested by: toolbox
+| Other field types
+| Options: red, green
+| legacy (enum + enumNames)*: green
+| ratio (A number from 0 to 1) [0.5]:
+| email (Format email)*: not-an-email
+| day (Format date)*: next tuesday
+
+    server received: {"action": "accept", "data": {"legacy": "green", "ratio": 0.5, "email": "not-an-email", "
+day": "next tuesday"}}

@@ -1,0 +1,44 @@
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_3 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call probe_design.
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ probe_design toolbox
+
+
+Requested by: toolbox
+| Design your card
+| scene (Pick the scene)*: Snowy cabin at dusk
+| Options: cozy, frosty, neon
+| palette (Card palette)*: cozy
+| message (Greeting text (40 characters at most))*: Merry and bright
+| sparkle (How much sparkle, 0 to 100) [60]:
+| animate (Add a little motion)
+|   Yes
+| › No
+
+
+Requested by: toolbox
+| Got it: 'Merry and bright'. Keep, tweak or cancel?
+| next (What next?)
+|   keep
+| › tweak
+|   cancel
+    server received: {"form": {"action": "accept", "data": {"scene": "Snowy cabin at dusk", "palette": "cozy",
+ "message": "Merry and bright", "sparkle": 60, "animate": false}}, "next": {"action": "accept", "data": {"next
+": "tweak"}}}
+The server received a design probe with these parameters:
+
+**Scene:** Snowy cabin at dusk
+**Palette:** Cozy (warm, inviting colors)
+**Message:** Merry and bright
+**Sparkle:** 60% (subtle decorative effect)
+**Animate:** False (static design)
+
+The next step is to refine this concept. Would you like to tweak any elements (scene, palette, sparkle intensi
+ty, or animation)? Or should we proceed to the next stage? 🎨

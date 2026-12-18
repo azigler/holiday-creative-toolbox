@@ -1,0 +1,54 @@
+Scripted checks of holiday_make_holiday_card through the gateway (mcp 2.3.0 Python client, not goose:
+the goose CLI has no key for decline). Each ASK line is one question the server sent, cut at 100 characters,
+and the answer the script gave. Each == line is the tool result.
+
+   ASK 'Pick a scene' fields=['scene'] -> DECLINE
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+== T1 decline scene: error=False -> Declined at scene. Nothing was written.  (1.0s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> CANCEL
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+== T2 cancel weather: error=False -> Cancelled at weather. Nothing was written.  (1.0s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 40, animate no.\nPreview: drafts/ddc9d8/stil fields=['verdict'] -> accept
+== T3 pick cancel at verdict: error=False -> Cancelled. Nothing was written.  (2.4s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 40, animate no.\nPreview: drafts/ddc9d8/stil fields=['verdict'] -> DECLINE
+== T4 decline at verdict: error=False -> Declined at verdict. Nothing was written.  (1.0s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 40, animate no.\nPreview: drafts/ddc9d8/stil fields=['verdict'] -> accept
+   ASK 'Which option do you want to change?' fields=['which'] -> accept
+   ASK 'New message?' fields=['message'] -> accept
+   ASK 'Message is 60 characters; the sign fits 40. Try again.' fields=['message'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Cheers", sparkle 40, animate no.\nPreview: drafts/4cbb7d/still.png fields=['verdict'] -> accept
+== T5 tweak message too long, then ok, keep: error=False -> Saved out/cabin-cozy-snow/still.png  (3.6s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 40, animate no.\nPreview: drafts/ddc9d8/stil fields=['verdict'] -> accept
+   ASK 'Which option do you want to change?' fields=['which'] -> accept
+   ASK 'New sparkle?' fields=['sparkle'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 10, animate no.\nPreview: drafts/29c88f/stil fields=['verdict'] -> accept
+   ASK 'Which option do you want to change?' fields=['which'] -> accept
+   ASK 'New sparkle?' fields=['sparkle'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 20, animate no.\nPreview: drafts/30394c/stil fields=['verdict'] -> accept
+== T6 two tweaks, then cancel the last draft: error=False -> Cancelled. Nothing was written.  (3.4s)
+   ASK 'Pick a scene' fields=['scene'] -> accept
+   ASK 'Pick a palette' fields=['palette'] -> accept
+   ASK 'Pick the weather' fields=['weather'] -> accept
+   ASK 'Sign text, sparkle and motion' fields=['message', 'sparkle', 'animate'] -> accept
+   ASK 'Draft drawn: cabin, cozy, snow, "Warm wishes", sparkle 40, animate no.\nPreview: drafts/ddc9d8/stil fields=['verdict'] -> accept
+== T7 keep, no animation: error=False -> Saved out/cabin-cozy-snow/still.png  (2.3s)

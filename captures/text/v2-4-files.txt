@@ -1,0 +1,7 @@
+$ du -h drafts/*/still.png out/*/*.png out/*/*.mp4 out/*/*.gif
+260K	drafts/5a9959/still.png
+256K	drafts/f1d2a9/still.png
+2.5M	out/lighthouse-neon-fireworks/still.png
+2.0M	out/lighthouse-neon-fireworks/loop.mp4
+3.0M	out/lighthouse-neon-fireworks/loop.gif
+$

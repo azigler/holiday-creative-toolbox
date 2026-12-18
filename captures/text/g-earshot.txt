@@ -1,0 +1,39 @@
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call earshot_make with want="a soft sleigh bell chime" and out="/tmp/toolbox-out/bells.wav".
+  ✓ extensions ready
+
+  ────────────────────────────────────────
+  ▸ earshot_make toolbox
+    want: a soft sleigh bell chime
+    out: /tmp/toolbox-out/bells.wav
+
+    bells.wav: bell/bike (1.71 s, peak at 0.60 s, -14 LUFS, clean) [bell]
+    also (the pick is a guess: another kind of sound fits almost as well): notify/pair (two notes falling by a
+ major third), success/rise (three quick rising notes), heal/chime (a soft slow rising arpeggio of a major ...
+). Name one with sound=<id>
+    not understood: sleigh
+The `earshot_make` tool generated `bells.wav` using the closest match **`bell/bike`**, which resembles a soft
+chime but not specifically a sleigh bell. The system did not recognize "sleigh" in the description, so it defa
+ulted to the most similar sound. Here's how to refine this:
+
+---
+
+### 🔍 What Was Found:
+- **Match**: `bell/bike` (1.71 s, peak at 0.60 s, -14 LUFS, clean)
+- **Alternatives**: 
+  - `notify/pair` (two notes falling by a major third)
+  - `success/rise` (three quick rising notes)
+  - `heal/chime` (soft slow rising arpeggio)
+
+---
+
+### 🛠️ Next Steps:
+1. **Use `earshot_build`** to create a custom sleigh bell chime from real recordings (e.g., sleigh bells, hors
+e-drawn sleigh sounds, or similar ambient textures).
+2. **Adjust the recipe** to include specific physical parts (e.g., `"parts": ["sleigh bell", "snowy ambiance"]
+`).
+
+Would you like to proceed with building a custom sound or refine the existing match?
+  ⏱ 1m 16s
+  ━━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 9% 11k/128k
+> Enter to send · Ctrl+J newline

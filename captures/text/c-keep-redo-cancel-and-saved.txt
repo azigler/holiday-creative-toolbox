@@ -1,0 +1,38 @@
+
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_8 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call cards_make_card with prompt="Happy Holidays from the Hearth".
+  ✓ extensions ready
+
+  ────────────────────────────────────────
+  ▸ cards_make_card toolbox
+    prompt: Happy Holidays from the Hearth
+
+Requested by: toolbox
+| Pick a palette for your card
+| palette (Card palette)
+|   cozy
+| › frosty
+|   neon
+
+Requested by: toolbox
+| Card drawn in frosty (11038 bytes). Save it?
+| decision (Save this card?)
+| › keep
+|   redo
+|   cancel
+    Saved out/card-frosty.png
+The holiday card has been generated and saved as `out/card-frosty.png`. 🎄
+
+Would you like to:
+1. View the card in your default image viewer?
+2. Make adjustments to the design/palette?
+3. Create another card with a different prompt?
+
+Just let me know how I can assist further!
+  ⏱ 1m 38s
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 1% 1k/128k
+> Enter to send · Ctrl+J newline

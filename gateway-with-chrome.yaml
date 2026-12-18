@@ -1,0 +1,27 @@
+# THE GOTCHA CONFIG (chrome): gateway.yaml plus chrome-devtools-mcp, a legacy TypeScript server.
+# Run it from the toolbox folder: ./bin/agentgateway -f gateway-with-chrome.yaml
+config:
+  adminAddr: 127.0.0.1:26000       # admin UI (loopback only)
+  statsAddr: 127.0.0.1:26020
+  readinessAddr: 127.0.0.1:26021
+gateways:
+  default:
+    port: 26001                    # the one MCP endpoint: http://127.0.0.1:26001/mcp
+    bindAddress: 127.0.0.1         # loopback only, never 0.0.0.0
+mcp:
+  targets:                         # each tool shows up as <target>_<tool>
+  - name: demo
+    mcp: {host: 127.0.0.1, port: 26101, path: /mcp}   # servers/pick_palette.py
+  - name: cards
+    mcp: {host: 127.0.0.1, port: 26102, path: /mcp}   # servers/palette_card.py
+  - name: spend
+    mcp: {host: 127.0.0.1, port: 26103, path: /mcp}   # servers/spend_gate.py
+  - name: earshot                  # sound effects from words (MIT, CPU only)
+    stdio:
+      cmd: .venv-earshot/bin/earshot
+      args: [mcp]
+      env: {EARSHOT_THREADS: "3"}
+  - name: chrome                   # headless browser + screenshots (Apache-2.0)
+    stdio:
+      cmd: servers/chrome/node_modules/.bin/chrome-devtools-mcp
+      args: [--headless, --isolated, --no-usage-statistics, --no-performance-crux]

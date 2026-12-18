@@ -1,0 +1,22 @@
+Gateway timeout test: agentgateway 1.8.1, one MCP target that runs a tool which sleeps N seconds.
+Client: mcp 2.3.0 Python client, modern protocol (protocol 2026-07-28), calling the tool through the gateway.
+Only the target's policy changes between the three runs:
+  target: {mcp: {host: 127.0.0.1, port: 26300, path: /mcp}, policies: {http: {requestTimeout: <value>}}}
+
+== no policies (the default)
+-- tool sleeps 8s
+OK slept 8 8.2s
+-- tool sleeps 13s
+FAIL MCPError failed to send message 10.0s
+
+== policies.http.requestTimeout: 5s
+-- tool sleeps 8s
+FAIL MCPError failed to send message 5.0s
+-- tool sleeps 13s
+FAIL MCPError failed to send message 5.0s
+
+== policies.http.requestTimeout: 60s
+-- tool sleeps 8s
+OK slept 8 8.2s
+-- tool sleeps 13s
+OK slept 13 13.2s

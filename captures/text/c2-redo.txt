@@ -1,0 +1,79 @@
+    __( O)>  ● new session · ollama qwen3:8b
+   \____)    20261217_1 · ~/toolbox
+     L L     goose is ready
+  ⏳ loading extensions in background...
+  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 0% 0/128k
+> Call cards_make_card with prompt="Happy Holidays from the Hearth".
+  ✓ extensions ready
+
+
+  ────────────────────────────────────────
+  ▸ cards_make_card toolbox
+    prompt: Happy Holidays from the Hearth
+
+
+Requested by: toolbox
+| Pick a palette for your card
+| palette (Card palette)
+| › cozy
+|   frosty
+|   neon
+
+Requested by: toolbox
+| Card drawn in cozy (10331 bytes). Save it?
+| decision (Save this card?)
+|   keep
+| › redo
+|   cancel
+    Not saved. Call make_card again to pick a different palette.
+
+  ────────────────────────────────────────
+  ▸ demo_pick_palette toolbox
+
+
+Requested by: toolbox
+| Choose a palette
+| palette (Pick a palette)
+| › cozy
+|   frosty
+|   neon
+
+
+Information request cancelled.
+
+
+  ⏱ 1m 52s
+  ━━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 11% 13k/128k
+> Call cards_make_card again with prompt="Happy Holidays from the Hearth".
+
+
+  ────────────────────────────────────────
+  ▸ cards_make_card toolbox
+    prompt: Happy Holidays from the Hearth
+
+
+Requested by: toolbox
+| Pick a palette for your card
+| palette (Card palette)
+|   cozy
+| › frosty
+|   neon
+
+Requested by: toolbox
+| Card drawn in frosty (11038 bytes). Save it?
+| decision (Save this card?)
+| › keep
+|   redo
+|   cancel
+    Saved out/card-frosty.png
+Your card "Happy Holidays from the Hearth" has been successfully saved as `card-frosty.png`! 🎄
+
+Would you like to:
+1. View or refine the palette used?
+2. Create another card with a different theme?
+3. Adjust the design or layout?
+
+Just let me know how I can assist further!
+  ⏱ 53.62s
+  ━━╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌ 11% 13k/128k
+> Enter to send · Ctrl+J newline
