@@ -273,7 +273,7 @@ goose then asks, in this order:
    names each field and its limit: `Message is 53 characters; the sign fits 40. Sparkle is 150; it must be 0 to 100. Try again.`
    Then enter `Light up the season`, `90`, Yes. The form starts blank again, and `animate` highlights No
    again, so press Up before Enter. `captures/v2-2-form-reask.png`.
-3. A draft (480x270, in `drafts/`), then `Keep, tweak or cancel?`. The question says what was drawn and where the
+3. A draft (480x270, in `drafts/`; with animate yes, the full still and its loop), then `Keep, tweak or cancel?`. The question says what was drawn and where the
    preview is. `captures/v2-3a-draft1.png`.
 4. Choose `tweak`: goose asks which option (a pick list of the six), then asks only that one. We changed
    weather to `aurora` (new draft, `captures/v2-3b-tweak-aurora.png`), tweaked it back to `fireworks`, and
@@ -298,7 +298,12 @@ brew install chafa          # free, open source. Terminal needs an image protoco
 2. Left pane: start goose as in step 7 and call the tool.
 3. Right pane: `cd` to this folder and run `./show.sh`.
 
-Every new draft shows in the right pane about 3 seconds after you answer (the render takes about 1 second).
+Every new draft shows in the right pane a few seconds after you answer (the render takes about 1 second;
+`show.sh` waits until a file has not changed for 2 seconds, so it never draws a half-written one).
+With animate yes, the draft moves: the card builder renders the draft with its loop and copies the loop to
+`drafts/latest.gif`, and `show.sh` plays it. That draft takes longer (about 4.6 seconds on our Mac).
+Give the right pane at least 640 pixels of width (the loop is 640x360). In a narrower pane, `kitten icat` first
+shrinks every frame: that took 35 seconds on our Mac (5 seconds unshrunk), and `show.sh` waits for it.
 After `keep`, the pane plays `loop.gif`. Inside kitty, `show.sh` uses `kitten icat` for that, because kitty
 animates a gif by itself. Elsewhere chafa plays it for 12 seconds. Captures: `captures/v2-6-terminal-render.png`
 (draft next to `Keep, tweak or cancel?`), `captures/v2-6b-terminal-tweak.png` (a tweak redraws it),
@@ -353,7 +358,7 @@ servers/pick_palette.py   the smallest asking tool (one question)
 servers/palette_card.py   palette question, draw, keep/redo/cancel question, then write
 servers/spend_gate.py     stand-in for a paid call; asks go/cancel first; never pays
 servers/holiday_card.py   the v2 card builder: pick lists, form with re-ask, drafts, tweak loop, keep
-show.sh                   second-pane viewer: draws the newest draft (or the kept loop) in your terminal
+show.sh                   second-pane viewer: draws the newest draft (a loop with animate yes) or the kept loop
 servers/form_probe.py     one rich form (every field type), to see what goose does with it
 renderer/                 the three.js scene renderer the v2 card builder calls (MIT, OFL font)
 servers/ts/               TypeScript elicitInput server (the gotcha)

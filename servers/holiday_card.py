@@ -90,15 +90,17 @@ def render(card: Card, draft: bool) -> list[str]:
     out = HERE / "out" / name
     if draft:
         out = HERE / "drafts" / hashlib.sha1(summary(card).encode()).hexdigest()[:6]
-    if not (draft and (out / "still.png").exists()):    # resolvers re-run on every round: draw a draft once
+    # With animate = yes a draft is the full render with its loop, so the second pane can play it (slower).
+    shown = "loop.gif" if card.animate else "still.png"
+    if not (draft and (out / shown).exists()):          # resolvers re-run on every round: draw a draft once
         cmd = RENDER + ["--scene", card.scene, "--palette", card.palette, "--weather", card.weather,
                         "--message", card.message, "--sparkle", str(card.sparkle), "--out", str(out)]
-        cmd += ["--draft"] if draft else (["--animate"] if card.animate else [])
+        cmd += ["--animate"] if card.animate else (["--draft"] if draft else [])
         done = subprocess.run(cmd, capture_output=True, text=True)
         if done.returncode:
             raise RuntimeError(done.stderr.strip())
-    if draft:                                           # show.sh watches this one path (README, "See the card")
-        shutil.copy(out / "still.png", HERE / "drafts" / "latest.png")
+    if draft:                                           # show.sh watches latest.png and latest.gif ("See the card")
+        shutil.copy(out / shown, HERE / "drafts" / ("latest" + Path(shown).suffix))
     return [p.relative_to(HERE).as_posix() for p in sorted(out.glob("*")) if p.suffix in (".png", ".mp4", ".gif")]
 
 def apply(card: Card, data: BaseModel) -> Card:
